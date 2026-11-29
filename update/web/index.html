@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="./favicon.svg">
+  <title>终之空 · 属性价值计算器</title>
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">終</div>
+      <div>
+        <h1>属性价值计算器 <span class="ver-badge" id="appVersionBadge">v3.2</span></h1>
+        <p>终之空 · 面板 / 模板 / 提升率</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <details id="clientUpdateMenu" class="update-menu">
+        <summary id="clientUpdateSummary" title="版本状态与自动更新检测">
+          <i class="live-dot is-ok"></i><strong id="clientVerText">v3.3.0</strong><span class="ver-sep">·</span><em id="clientSyncLabel">更新检测</em>
+        </summary>
+        <div id="clientUpdateBody" class="update-popover"></div>
+      </details>
+      <label class="top-check"><input id="alchemyMode" type="checkbox" checked> 炼丹 / 新增穿透120%折算</label>
+      <button class="btn" id="btnReset" type="button" title="仅重置提升率部分（新增属性、覆盖率、新增技能等级、魔晶效果增加），保留当前面板与基础配置">重置提升</button>
+      <button class="btn primary" id="btnCopy" type="button">复制结果</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="页面">
+    <button type="button" data-tab="panel">面板 / 模板</button>
+    <button type="button" data-tab="calc" class="active">提升率 / 新增属性 / 伤害占比</button>
+  </nav>
+
+  <main>
+    <section class="tab-pane" id="tab-panel">
+      <div class="layout">
+        <div class="col">
+          <section class="card template">
+            <div class="template-head">
+              <div><span class="eyebrow">TEMPLATE</span><h2>550 物理/魔法伤害模板</h2></div>
+              <button class="mini strong" id="btnTemplate" type="button">一键填550</button>
+            </div>
+            <div class="template-stats">
+              <div class="template-stat"><span>属性</span><b>35,000</b></div>
+              <div class="template-stat"><span>属性增幅</span><b>240%</b></div>
+              <div class="template-stat"><span>物理/魔法伤害</span><b>550%</b></div>
+              <div class="template-stat"><span>攻击/技伤</span><b>240%</b></div>
+              <div class="template-stat"><span>暴伤</span><b>550%</b></div>
+              <div class="template-stat"><span>全域</span><b>160%</b></div>
+              <div class="template-stat"><span>双穿</span><b>90%</b></div>
+              <div class="template-stat"><span>防穿</span><b>90%</b></div>
+            </div>
+            <p class="template-note">终末 boss 面板护甲 <b>2450</b> + 额外基础 <b>500</b>；物理/魔法减免 <b>70%</b>；暴击 <b>200%</b>（对 50% 抗性满暴击）；冷却缩短 <b>35%</b>；等级 <b>100</b>；本体 / 特效占比 <b>60% / 40%</b></p>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div><span class="eyebrow">PANEL</span><h2>当前面板</h2></div></div>
+            <div id="panelFields"></div>
+            <p class="attack-total">当前属性 <b id="attrTotal">0</b><span class="hint-line">属性 × (1+属性增幅)</span></p>
+            <p class="attack-total">当前双穿 <b id="penPierceTotal">0</b><span class="hint-line">防穿：穿透 <b id="penDefPct">0</b> + 自适应 <b id="penDefAdaptive">0</b> / 25 = <b id="penDefTotal">0</b></span></p>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card">
+            <div class="card-head"><div><span class="eyebrow">FORMULA</span><h2>当前乘区清单</h2></div></div>
+            <div class="formula" id="formulaList"></div>
+            <p class="note">这张表就是页面实际使用的乘区；未登录的乘区默认 0，不影响结果。</p>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div><span class="eyebrow">ZONES</span><h2>全部乘区</h2></div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>乘区</th><th>代码词条</th><th>作用</th></tr></thead>
+                <tbody id="zoneBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-pane active" id="tab-calc">
+      <div class="dmg-switch" id="dmgSwitch">
+        <button type="button" data-dmg-mode="enhance" class="active">强化</button>
+        <button type="button" data-dmg-mode="adaptive">自适应</button>
+        <button type="button" data-dmg-mode="sword">剑术</button>
+      </div>
+      <div class="layout three">
+        <div class="col">
+          <section class="card">
+            <div class="card-head"><div><span class="eyebrow">UPGRADE</span><h2>新增属性</h2></div></div>
+            <p class="lead">先填这里。下面所有提升率都以“当前面板 + 新增属性”计算。</p>
+            <p class="note">每个乘区勾选“覆盖率”后，会展开它自己的持续时间 / CD。</p>
+            <div id="gainFields"></div>
+            <div class="chips" id="quickChips"></div>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card">
+            <div class="card-head"><div><span class="eyebrow">EFFECT</span><h2>特效伤害</h2></div></div>
+            <p class="note">填倍率/CD 会立刻计入总提升与单项提升；要叠加多条特效时点「添加」即可继续填下一条。</p>
+            <div class="grid">
+              <label class="field">
+                <span class="field-label">倍率</span>
+                <span class="input-wrap"><input id="procMult" type="number" min="0" step="5" value="0" placeholder="如 15"><span class="unit"></span></span>
+              </label>
+              <label class="field">
+                <span class="field-label">CD</span>
+                <span class="input-wrap"><input id="procCd" type="number" min="0" step="0.5" value="30"><span class="unit">s</span></span>
+              </label>
+              <label class="field">
+                <span class="field-label">伤害类型</span>
+                <select id="procType" class="select">
+                  <option>强化自适应</option>
+                  <option>自适应伤害</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">0.5/s 占比<span class="hint" title="每 0.5/s 等效强化自适应秒倍率对应的总伤害占比，经验区间 2.5% ~ 3.5%，默认取 3.0%">?</span></span>
+                <span class="input-wrap"><input id="procShareRate" type="number" min="0" step="0.1" value="3"><span class="unit">%</span></span>
+              </label>
+            </div>
+            <div class="chips" style="margin-top:10px;align-items:center">
+              <button class="chip" type="button" id="procAdd">添加</button>
+              <button class="chip" type="button" id="procClear">清空</button>
+              <label class="top-check" style="margin-left:auto"><input id="procIncludeInTotal" type="checkbox" checked> 计入总提升</label>
+            </div>
+            <div class="proc-list" id="procList">（暂无特效）</div>
+            <p class="note">默认按 0.5/s 等效强化自适应 = 3.0%（经验区间 2.5%~3.5%）换算占比；已添加特效会随新增属性中的特效相关乘区同步放大。</p>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div><span class="eyebrow">SKILL LEVEL</span><h2>技能等级</h2></div></div>
+            <p class="note">全技能等级与单个技能等级都按“每级提升%”折算；单个占比乘在本体伤害上。</p>
+            <div class="grid">
+              <label class="field">
+                <span class="field-label">全技能等级</span>
+                <span class="input-wrap"><input id="skillAll" type="number" min="0" step="1" value="0"><span class="unit">级</span></span>
+              </label>
+              <label class="field">
+                <span class="field-label">每级提升</span>
+                <span class="input-wrap"><input id="skillPer" type="number" min="0" step="1" value="10"><span class="unit">%</span></span>
+              </label>
+            </div>
+            <div class="skill-table" id="skillTable"></div>
+            <div class="proc-list" id="skillSummary">（暂无单体技能）</div>
+            <p class="note">单个占比按本体伤害计算；占比合计超过 100% 会按比例归一。</p>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card gain-card">
+            <div class="hero-top">
+              <span class="eyebrow">TOTAL GAIN</span>
+            </div>
+            <div class="hero-value" id="gainValue">+0.00%</div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div><span class="eyebrow">SOLO GAIN</span><h2>单项提升</h2></div></div>
+            <div class="solo-list" id="soloList">（暂无新增属性）</div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div><span class="eyebrow">SHARE</span><h2>伤害占比</h2></div></div>
+            <div class="share-row">
+              <label class="field">
+                <span class="field-label">本体伤害</span>
+                <span class="input-wrap"><input id="shareBody" type="number" min="0" max="100" step="5" value="60"><span class="unit">%</span></span>
+              </label>
+              <span class="share-eq">+</span>
+              <label class="field">
+                <span class="field-label">特效伤害</span>
+                <span class="input-wrap"><input id="shareEffect" type="number" min="0" max="100" step="5" value="40"><span class="unit">%</span></span>
+              </label>
+            </div>
+            <p class="note">默认 60 / 40；两项自动补满 100，改一项另一项会跟着补。攻击/技伤、攻击/技伤增幅本体和特效都吃；本体额外吃非特效伤害 / 追伤，特效额外吃特效伤害 / 加深。</p>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div><span class="eyebrow">CRYSTAL</span><h2>魔晶效果</h2></div></div>
+            <p class="note">石头数值算基础面板；只有「魔晶效果增加」计入总提升。</p>
+            <div class="crystal-boost">
+              <label class="field">
+                <span class="field-label">魔晶效果增加</span>
+                <span class="input-wrap"><input id="crystalEffect" type="number" min="0" step="5" value="0"><span class="unit">%</span></span>
+              </label>
+              <span class="crystal-boost-note">所有魔晶词条 ×(1+值)</span>
+            </div>
+            <div class="crystal-list" id="crystalList"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>终之空 · 属性价值计算器 · 非官方工具 · 存档保存在本地 userdata/</span>
+    <span>重置提升仅清零提升率部分，保留基础面板与基础配置</span>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./js/app.mjs"></script>
+</body>
+</html>

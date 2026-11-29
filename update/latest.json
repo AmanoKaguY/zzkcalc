@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "appVersion": "3.3.6",
+  "webVersion": "2026.11.30.0005",
+  "publishedAt": "2026-11-30T00:05:12+08:00",
+  "notes": "v3.3.6：便携桌面端首发（模块化封装、仅重置提升、本地JSON存档、源码级CD/时速、特效占比与自动增量更新）",
+  "baseUrl": "./",
+  "webFiles": {
+    "css/base.css": {
+      "sha256": "ecb147102d1ebef1a1c88f9a356265e9531e2facc6c63a69a5a33cdc0832f574",
+      "size": 5204,
+      "path": "web/css/base.css"
+    },
+    "css/components.css": {
+      "sha256": "819a0e11df717502b26c851e6866f6d9f65e0d8b04ac101deccc310d55d19124",
+      "size": 14545,
+      "path": "web/css/components.css"
+    },
+    "favicon.svg": {
+      "sha256": "1569e708893f8d493e829ecafe3f69de85270c398ddbcb03a1054f4fbd469a13",
+      "size": 545,
+      "path": "web/favicon.svg"
+    },
+    "index.html": {
+      "sha256": "d6f683be7492c0195462a82ddb27999306a220f838ad657120086c059fe10a0b",
+      "size": 11680,
+      "path": "web/index.html"
+    },
+    "js/app.mjs": {
+      "sha256": "79895dd4896c35696075c2fa9ca8300333a9daa3e9dbcf343ce5acca36891bf1",
+      "size": 1180,
+      "path": "web/js/app.mjs"
+    },
+    "js/calculator.mjs": {
+      "sha256": "67f84cea469e4986351e61106c06711b6a8792ee81dccab04adad1022933f2d8",
+      "size": 14908,
+      "path": "web/js/calculator.mjs"
+    },
+    "js/config.mjs": {
+      "sha256": "8cb64a13753024324e681559c832c7708e034a7cf161b15ec52569a52f3b9168",
+      "size": 15841,
+      "path": "web/js/config.mjs"
+    },
+    "js/events.mjs": {
+      "sha256": "4ed8e8926290d55ea8f49fb5c012d3b1b5460f88244a62f58f447cabafe18eb8",
+      "size": 7102,
+      "path": "web/js/events.mjs"
+    },
+    "js/render.mjs": {
+      "sha256": "1c04569b3233faacb79bc7e6490829812570ac00b04f2ded043ed67c0ef0405b",
+      "size": 13205,
+      "path": "web/js/render.mjs"
+    },
+    "js/state.mjs": {
+      "sha256": "b8675fbd8b9913c6ccc07a500813c92a2301130d09a3230c26c8b915de16b7a5",
+      "size": 4627,
+      "path": "web/js/state.mjs"
+    },
+    "js/storage.mjs": {
+      "sha256": "fcb506b04ba34d479394d6a21df024697cf7dd79a4bf864e97cb43007c4ca5ae",
+      "size": 2865,
+      "path": "web/js/storage.mjs"
+    },
+    "js/updater.mjs": {
+      "sha256": "4972c23527f37013ef2f5e15aab40d99c1fa3c30dd790ae92b5bc851693ea335",
+      "size": 8989,
+      "path": "web/js/updater.mjs"
+    },
+    "js/utils.mjs": {
+      "sha256": "1055d0ecedac7797ed519c4a9416f389c5e948b91ba5a60409f9e295f3357428",
+      "size": 2533,
+      "path": "web/js/utils.mjs"
+    }
+  }
+}

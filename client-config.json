@@ -1,0 +1,20 @@
+{
+  "portable": true,
+  "appVersion": "3.3.6",
+  "webVersion": "3.3.6",
+  "title": "终之空 · 属性价值计算器",
+  "userdataDir": "userdata",
+  "updateManifestUrl": "https://cdn.jsdelivr.net/gh/AmanoKaguY/zzkcalc@main/update/latest.json",
+  "updateMirrorUrls": [
+    "https://fastly.jsdelivr.net/gh/AmanoKaguY/zzkcalc@main/update/latest.json",
+    "https://raw.githubusercontent.com/AmanoKaguY/zzkcalc/main/update/latest.json"
+  ],
+  "autoCheckUpdate": true,
+  "window": {
+    "width": 1420,
+    "height": 900,
+    "minWidth": 980,
+    "minHeight": 680
+  },
+  "debug": false
+}
